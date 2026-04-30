@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager | Tasks</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="tasks">
+  <nav class="navbar">
+    <div><strong>Task Manager</strong></div>
+    <div class="nav-links">
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/tasks.html" class="active">Tasks</a>
+    </div>
+    <button class="btn btn-outline" id="logout-btn">Logout</button>
+  </nav>
+
+  <div class="page">
+    <div class="card">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Create Task</h2>
+          <form id="task-form">
+            <label>Project</label>
+            <select id="task-project-select" required></select>
+
+            <label>Title</label>
+            <input type="text" id="task-title" placeholder="Task title" required />
+
+            <label>Description</label>
+            <textarea id="task-description" placeholder="Task description"></textarea>
+
+            <label>Due Date</label>
+            <input type="date" id="task-due" />
+
+            <button class="btn" type="submit">Create Task</button>
+          </form>
+          <div id="task-msg" class="message"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Task Actions</h2>
+          <p class="muted">Select a task from the list to manage it.</p>
+          <div class="list-item" style="margin-bottom: 12px;">
+            <p><strong>Selected Task:</strong></p>
+            <p id="selected-task">None</p>
+          </div>
+
+          <form id="status-form">
+            <label>Status</label>
+            <select id="status-value">
+              <option value="todo">To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+            <button class="btn" type="submit">Update Status</button>
+          </form>
+          <div id="status-msg" class="message"></div>
+
+          <div id="assign-section" style="margin-top: 16px;">
+            <h3>Assign Task</h3>
+            <form id="assign-form">
+              <label>Assign to User</label>
+              <select id="assign-user-select" required></select>
+              <button class="btn" type="submit">Assign</button>
+            </form>
+            <div id="assign-msg" class="message"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel section">
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <div>
+            <label>Project</label>
+            <select id="task-project-filter"></select>
+          </div>
+          <button class="btn" id="load-tasks">Load Tasks</button>
+        </div>
+        <div id="task-list" class="list section"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

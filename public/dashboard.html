@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager | Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="dashboard">
+  <nav class="navbar">
+    <div><strong>Task Manager</strong></div>
+    <div class="nav-links">
+      <a href="/dashboard.html" class="active">Dashboard</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/tasks.html">Tasks</a>
+    </div>
+    <button class="btn btn-outline" id="logout-btn">Logout</button>
+  </nav>
+
+  <div class="page">
+    <div class="card">
+      <h2>Overview</h2>
+      <p class="muted">Your current task stats</p>
+      <button class="btn" id="refresh-stats">Refresh Stats</button>
+      <div id="stats" class="section"></div>
+
+      <h2>My Tasks</h2>
+      <p class="muted">Tasks assigned to you</p>
+      <button class="btn" id="refresh-tasks">Load My Tasks</button>
+      <div id="my-tasks" class="list section"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
